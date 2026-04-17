@@ -19,7 +19,7 @@ from app.alphagem.alpha_gem import AlphaGem
 import torch
 
 model = AlphaGem(num_players=3)
-model.load_state_dict(torch.load("./src/models/model_final_1767150966.pth"))
+model.load_state_dict(torch.load("./src/models/model_final_1767898556.pth"))
 model.eval()
 
 def make_bot_entries_for_sim() -> list["BotEntry"]:
@@ -47,7 +47,7 @@ def make_bot_entries_for_sim() -> list["BotEntry"]:
         BotEntry("ValueHeuristicRisk70", lambda: ValueHeuristicBot(risk=0.7)),
         BotEntry("ValueHeuristicRisk80", lambda: ValueHeuristicBot(risk=0.8)),
         BotEntry("ValueHeuristicRisk90", lambda: ValueHeuristicBot(risk=0.9)),
-        # BotEntry("AlphaGem", lambda: AlphaGemBot(model=model)),
+        BotEntry("AlphaGem3Player", lambda: AlphaGemBot(model=model)),
     ]
 
 def run_simulations_with_logging(entries, n_games=1000, log_file=None):

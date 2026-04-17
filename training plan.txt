@@ -1,0 +1,16 @@
+First round 
+
+# Training Configuration
+NUM_GENERATIONS = 100
+POPULATION_SIZE = 12  # Number of children per generation (including parent)
+NUM_GAMES_PER_EVALUATION = 500  # Number of games to play for evaluation
+MUTATION_RATE = 0.15  # Probability of mutating each parameter
+MUTATION_STRENGTH = 0.05  # Standard deviation of mutation noise
+NUM_PLAYERS = 3  # Players per game
+
+** Goal get it to learn SOMETHING **
+
+
+
+next round
+increase number of chosen parents

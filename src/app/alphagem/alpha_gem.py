@@ -274,5 +274,12 @@ class AlphaGem(nn.Module):
         card_prefereces = [(idx + 1, prob) for idx, prob in enumerate(revealed_card_probs)]
         card_prefereces.sort(key=lambda x: x[1], reverse=True)
         return card_prefereces
+    
+    def forward_from_tensor(self, obs_tensor):
+        """Forward pass from pre-encoded tensor (for batch processing)."""
+        x = self.model(obs_tensor)
+        value_output = self.value_head(x)
+        revealed_card_output = self.revealed_card_head(x)
+        return value_output, revealed_card_output
 
 
